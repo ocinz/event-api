@@ -1,0 +1,36 @@
+@hostname = http://localhost
+@port = 3000
+@host = {{hostname}}:{{port}}/api/v1
+@contentType = application/json
+@eventId = ""
+
+###
+GET {{host}}/events
+
+###
+POST {{host}}/events
+content-type: {{contentType}}
+
+{
+    "name": "Bounenkai",
+    "description": "Acara akhir tahun perusahaan",
+    "location": "Kota Batu, Jawa Timur ",
+    "dateTime": "10 Januari 2025"
+}
+
+###
+GET {{host}}/events/{{eventId}}
+
+###
+PATCH {{host}}/events/{{eventId}}
+content-type: {{contentType}}
+
+{
+    "name": "SEA Games",
+    "description": "Ajang olahraga antar negara se-ASEAN",
+    "location": "Kota Batu, Jawa Timur ",
+    "dateTime": "10 Januari 2025"
+}
+
+###
+DELETE {{host}}/events/{{eventId}}

@@ -1,0 +1,35 @@
+@hostname = http://localhost
+@port = 3000
+@host = {{hostname}}:{{port}}/api/v1
+@contentType = application/json
+@eventId = ""
+@participantId = ""
+
+###
+GET {{host}}/participants
+
+###
+POST {{host}}/participants
+content-type: {{contentType}}
+
+{
+    "name": "Joe Biden",
+    "email": "biden@potus.com",
+    "eventId": {{eventId}}
+}
+
+###
+GET {{host}}/participants/{{participantId}}
+
+###
+PATCH {{host}}/participants/{{participantId}}
+content-type: {{contentType}}
+
+{
+    "name": "Joe Biden",
+    "email": "biden@loser.com",
+    "eventId": {{eventId}}
+}
+
+###
+DELETE {{host}}/participants/{{participantId}}
